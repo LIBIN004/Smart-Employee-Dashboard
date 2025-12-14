@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Employee</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #dfe6e9, #f5f6fa);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .form-container {
+      background: #ffffff;
+      padding: 40px;
+      width: 420px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      transition: 0.3s ease-in-out;
+    }
+
+    .form-container:hover {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #2d3436;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #636e72;
+      font-size: 14px;
+    }
+
+    input {
+      margin-bottom: 18px;
+      padding: 12px;
+      border: 1px solid #dcdde1;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #2f3542;
+      box-shadow: 0 0 6px rgba(47, 53, 66, 0.25);
+    }
+
+    input[type="submit"] {
+      background: #2f3542;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      border: none;
+      margin-top: 10px;
+    }
+
+    input[type="submit"]:hover {
+      background: #57606f;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Update Employee</h2>
+    <form action="/update" method="post">
+      {% csrf_token %}
+
+      <label for="id">Employee ID</label>
+      <input type="text" name="id" id="id" value="{{a.id}}" placeholder="ID" readonly>
+
+      <label for="name">Full Name</label>
+      <input type="text" name="name" id="name" value="{{a.name}}" placeholder="Name" required>
+
+      <label for="username">Username</label>
+      <input type="text" name="username" id="username" value="{{a.username}}" placeholder="Username" required>
+
+      <label for="password">Password</label>
+      <input type="text" name="password" id="password" value="{{a.password}}" placeholder="Password" required>
+
+      <label for="email">Email</label>
+      <input type="email" name="email" id="email" value="{{a.email}}" placeholder="Email" required>
+
+      <label for="dept">Department</label>
+      <input type="text" name="dept" id="dept" value="{{a.dept}}" placeholder="Department" required>
+
+      <label for="dop">Date of Birth</label>
+      <input type="date" name="dop" id="dop" value="{{a.dop|date:'Y-m-d'}}" required>
+
+      <label for="place">Place</label>
+      <input type="text" name="place" id="place" value="{{a.place}}" placeholder="Place" required>
+
+      <label for="phone">Phone</label>
+      <input type="text" name="phone" id="phone" value="{{a.phone}}" placeholder="Phone Number" required>
+
+      <label for="salary">Salary</label>
+      <input type="text" name="salary" id="salary" value="{{a.salary}}" placeholder="Salary" required>
+
+      <label for="presentdays">Presentdays</label>
+      <input type="text" name="presentdays" value="{{a.presentdays}}" id="">
+
+      <label for="totaldays">Totaldays</label>
+      <input type="text" name="totaldays" value="{{a.totaldays}}" id="">
+      <input type="submit" value="Update">
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance Form</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f4f6f9;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      width: 400px;
+      max-width: 95%;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #1e3d59;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input[type="text"] {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: border 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: #1e3d59;
+    }
+
+    input[type="submit"] {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #1e3d59;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background: #27496d;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Employee Performance</h2>
+    <form action="/performance" method="post">
+      {% csrf_token %}
+      <input type="text" name="name" value="{{a.name}}" placeholder="Employee Name">
+      <input type="text" name="emplyid" value="{{a.id}}" placeholder="Employee ID">
+      <input type="text" name="decipline" placeholder="Discipline / 100">
+      <input type="text" name="time" placeholder="Time / 100">
+      <input type="text" name="task" placeholder="Task / 100">
+      <input type="text" name="presntation" placeholder="Presentation / 100">
+      <input type="submit" value="Submit Performance">
+    </form>
+  </div>
+</body>
+</html>

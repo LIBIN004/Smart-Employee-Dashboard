@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .brand { font-size: 20px; font-weight: 600; }
+    .username { margin-right: 15px; font-size: 15px; }
+    .logout {
+      background: #e74c3c;
+      padding: 7px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: white;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    .logout:hover { background: #c0392b; }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 25px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    .container h1 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      border-left: 5px solid #3498db;
+      padding-left: 10px;
+      color: #2c3e50;
+    }
+
+    /* EMPLOYEE DETAILS */
+    .data-box {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+    .card, .card1, .performance-box {
+      background: #fdfdfd;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 15px;
+    }
+    .card:hover { background: #f1f7ff; border-color: #3498db; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; color: #2c3e50; }
+    .card p { margin: 0; font-size: 14px; color: #555; }
+
+    /* ATTENDANCE */
+    .good { color: #27ae60; font-weight: bold; font-size: 18px; }
+    .average { color: #f39c12; font-weight: bold; font-size: 18px; }
+    .poor { color: #c0392b; font-weight: bold; font-size: 18px; }
+
+    /* PERFORMANCE */
+    .performance-box { text-align: center; }
+    .performance-box h3 { margin: 0 0 8px; color: #2c3e50; }
+    .view-btn {
+      background: #3498db;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 13px;
+      margin-left: 10px;
+      transition: 0.3s;
+    }
+    .view-btn:hover { background: #2980b9; }
+
+    /* HOLIDAYS (Professional Table Style) */
+    .holidays {
+      margin: 40px auto;
+      max-width: 800px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .holidays h1 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #2c3e50;
+      border-left: 5px solid #3498db;
+      padding-left: 10px;
+    }
+    .holiday-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    .holiday-table th, .holiday-table td {
+      padding: 12px 15px;
+      text-align: left;
+    }
+    .holiday-table th {
+      background: #2c3e50;
+      color: white;
+      font-weight: 500;
+    }
+    .holiday-table tr:nth-child(even) { background: #f9f9f9; }
+    .holiday-table tr:nth-child(odd) { background: #fff; }
+    .holiday-table tr:hover { background: #fdf3e7; }
+    .holiday-table td strong {
+      color: #fc0a0a;
+      font-weight: 600;
+    }
+
+    /* MODAL */
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+    }
+    .modal:target { display: block; }
+    .modal-content {
+      background: #fff;
+      margin: 8% auto;
+      padding: 25px;
+      border-radius: 10px;
+      max-width: 500px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      animation: fadeIn 0.3s ease;
+    }
+    .modal-content h2 {
+      margin-top: 0;
+      font-size: 18px;
+      border-left: 5px solid #3498db;
+      padding-left: 8px;
+      color: #2c3e50;
+    }
+    .close {
+      float: right;
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: bold;
+      color: #888;
+    }
+    .close:hover { color: #333; }
+    .detail-item {
+      margin: 10px 0;
+      font-size: 15px;
+      padding: 8px;
+      border-left: 4px solid #3498db;
+      background: #f8faff;
+      border-radius: 5px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="brand">Employee Dashboard</div>
+    <div class="right">
+      {% if request.user.is_authenticated %}
+        <span class="username">👤 {{ request.user.username }}</span>
+        <a href="/logouts" class="logout">Logout</a>
+      {% else %}
+        <span class="username">👤 Guest</span>
+        <a href="/logins" class="logout">Login</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>Employee Details</h1>
+    <div class="data-box">
+      <div class="card"><h3>Name</h3><p>{{a.name}}</p></div>
+      <div class="card"><h3>Email</h3><p>{{a.email}}</p></div>
+      <div class="card"><h3>Department</h3><p>{{a.dept}}</p></div>
+      <div class="card"><h3>Place</h3><p>{{a.place}}</p></div>
+      <div class="card"><h3>Date of Joining</h3><p>{{a.dop}}</p></div>
+      <div class="card"><h3>Salary</h3><p>{{a.salary}}</p></div>
+
+      <div class="card1">
+        <h3>Attendance Percentage</h3>
+        {% if b >= 75 %}
+          <p class="good">{{b}}%</p>
+        {% elif b >= 50 %}
+          <p class="average">{{b}}%</p>
+        {% else %}
+          <p class="poor">{{b}}%</p>
+        {% endif %}
+      </div>
+
+      <div class="performance-box">
+        <h3>Overall Performance</h3>
+        {% if c.pre >= 75 %}
+          <p class="good">{{c.pre}}% <a href="#performanceModal" class="view-btn">View</a></p>
+        {% elif c.pre >= 50 %}
+          <p class="average">{{c.pre}}% <a href="#performanceModal" class="view-btn">View</a></p>
+        {% else %}
+          <p class="poor">{{c.pre}}% <a href="#performanceModal" class="view-btn">View</a></p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div id="performanceModal" class="modal">
+    <div class="modal-content">
+      <a href="#" class="close">&times;</a>
+      <h2>Performance Details</h2>
+      <div class="detail-item">Task: {{c.task}} / 100</div>
+      <div class="detail-item">Presentation: {{c.presntation}} / 100</div>
+      <div class="detail-item">Time: {{c.time}} / 100</div>
+      <div class="detail-item">Discipline: {{c.decipline}} / 100</div>
+    </div>
+  </div>
+
+  <div class="holidays">
+    <h1>Holidays</h1>
+    <table class="holiday-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Occasion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>01 Jan</strong></td><td>New Year’s Day</td></tr>
+        <tr><td><strong>26 Jan</strong></td><td>Republic Day</td></tr>
+        <tr><td><strong>15 Aug</strong></td><td>Independence Day</td></tr>
+        <tr><td><strong>02 Oct</strong></td><td>Gandhi Jayanti</td></tr>
+        <tr><td><strong>25 Dec</strong></td><td>Christmas</td></tr>
+        <tr><td><strong>Every Sunday</strong></td><td>Weekly Holiday</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
